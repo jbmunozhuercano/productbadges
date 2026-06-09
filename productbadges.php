@@ -119,7 +119,6 @@ class ProductBadges extends Module
         $tab = new Tab();
         $tab->active = 1;
         $tab->class_name = 'AdminProductBadges';
-        $tab->route_name = 'admin_product_badges';
         $tab->name = [];
 
         foreach (Language::getLanguages(true) as $lang) {
