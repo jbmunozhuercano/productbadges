@@ -17,10 +17,10 @@ if (!defined('_PS_VERSION_')) {
 function execute_uninstall_sql()
 {
     $tables = [
-        '`' . _DB_PREFIX_ . 'productbadges_shop`',
-        '`' . _DB_PREFIX_ . 'productbadges_product`',
-        '`' . _DB_PREFIX_ . 'productbadges_lang`',
-        '`' . _DB_PREFIX_ . 'productbadges`',
+        '`' . _DB_PREFIX_ . 'productbadge_shop`',
+        '`' . _DB_PREFIX_ . 'productbadge_product`',
+        '`' . _DB_PREFIX_ . 'productbadge_lang`',
+        '`' . _DB_PREFIX_ . 'productbadge`',
     ];
 
     foreach ($tables as $table) {

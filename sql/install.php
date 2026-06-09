@@ -19,7 +19,7 @@ function execute_install_sql()
     $tables = [];
 
     // Badge definitions table
-    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadges` (
+    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadge` (
         `id_productbadge` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
         `color_bg` VARCHAR(7) NOT NULL DEFAULT \'#FF0000\',
         `color_text` VARCHAR(7) NOT NULL DEFAULT \'#FFFFFF\',
@@ -32,7 +32,7 @@ function execute_install_sql()
     ) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;';
 
     // Multilang text table
-    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadges_lang` (
+    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadge_lang` (
         `id_productbadge` INT(11) UNSIGNED NOT NULL,
         `id_lang` INT(11) UNSIGNED NOT NULL,
         `text` VARCHAR(50) NOT NULL,
@@ -41,7 +41,7 @@ function execute_install_sql()
     ) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;';
 
     // Product-to-badge relationship (many-to-many)
-    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadges_product` (
+    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadge_product` (
         `id_productbadge` INT(11) UNSIGNED NOT NULL,
         `id_product` INT(11) UNSIGNED NOT NULL,
         PRIMARY KEY (`id_productbadge`, `id_product`),
@@ -49,7 +49,7 @@ function execute_install_sql()
     ) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;';
 
     // Multistore support table
-    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadges_shop` (
+    $tables[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'productbadge_shop` (
         `id_productbadge` INT(11) UNSIGNED NOT NULL,
         `id_shop` INT(11) UNSIGNED NOT NULL,
         PRIMARY KEY (`id_productbadge`, `id_shop`),
@@ -86,13 +86,6 @@ function execute_install_sql()
             } else {
                 $badge_obj->text[$lang['id_lang']] = $badge['text']['en'];
             }
-        }
-
-        // Assign to all shops
-        $shops = Shop::getShops(true);
-        $badge_obj->shop = [];
-        foreach ($shops as $shop) {
-            $badge_obj->shop[] = $shop['id_shop'];
         }
 
         if (!$badge_obj->add()) {

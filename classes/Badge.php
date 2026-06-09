@@ -33,19 +33,15 @@ class Badge extends ObjectModel
     public $date_upd;
 
     /** @var array Multilang badge text */
-    public $name = [];
-
-    /** @var array Shop associations */
-    public $shop = [];
+    public $text = [];
 
     /**
      * ObjectModel definition
      */
     public static $definition = [
-        'table' => 'productbadges',
+        'table' => 'productbadge',
         'primary' => 'id_productbadge',
         'multilang' => true,
-        'multishop' => true,
         'fields' => [
             'color_bg' => ['type' => self::TYPE_STRING, 'validate' => 'isColor', 'required' => true, 'size' => 7],
             'color_text' => ['type' => self::TYPE_STRING, 'validate' => 'isColor', 'required' => true, 'size' => 7],
@@ -53,7 +49,6 @@ class Badge extends ObjectModel
             'active' => ['type' => self::TYPE_BOOL, 'validate' => 'isBool'],
             'date_add' => ['type' => self::TYPE_DATE, 'validate' => 'isDate'],
             'date_upd' => ['type' => self::TYPE_DATE, 'validate' => 'isDate'],
-            // Multilang fields
             'text' => [
                 'type' => self::TYPE_STRING,
                 'lang' => true,
@@ -65,18 +60,6 @@ class Badge extends ObjectModel
     ];
 
     /**
-     * Constructor
-     *
-     * @param int|null $id Badge ID
-     * @param int|null $id_lang Language ID
-     * @param int|null $id_shop Shop ID
-     */
-    public function __construct($id = null, $id_lang = null, $id_shop = null)
-    {
-        parent::__construct($id, $id_lang, $id_shop);
-    }
-
-    /**
      * Get all active badges
      *
      * @param bool $active_only Only return active badges
@@ -85,9 +68,9 @@ class Badge extends ObjectModel
     public static function getAllBadges($active_only = false)
     {
         $sql = new DbQuery();
-        $sql->select('b.*, bl.text');
-        $sql->from('productbadges', 'b');
-        $sql->innerJoin('productbadges_lang', 'bl', 'b.id_productbadge = bl.id_productbadge');
+        $sql->select('b.id_productbadge, b.color_bg, b.color_text, b.position, b.active, bl.text');
+        $sql->from('productbadge', 'b');
+        $sql->innerJoin('productbadge_lang', 'bl', 'b.id_productbadge = bl.id_productbadge');
         $sql->where('bl.id_lang = ' . (int) Context::getContext()->language->id);
 
         if ($active_only) {
@@ -110,9 +93,9 @@ class Badge extends ObjectModel
     {
         $sql = new DbQuery();
         $sql->select('b.id_productbadge, b.color_bg, b.color_text, b.position, bl.text');
-        $sql->from('productbadges', 'b');
-        $sql->innerJoin('productbadges_lang', 'bl', 'b.id_productbadge = bl.id_productbadge');
-        $sql->innerJoin('productbadges_product', 'bp', 'b.id_productbadge = bp.id_productbadge');
+        $sql->from('productbadge', 'b');
+        $sql->innerJoin('productbadge_lang', 'bl', 'b.id_productbadge = bl.id_productbadge');
+        $sql->innerJoin('productbadge_product', 'bp', 'b.id_productbadge = bp.id_productbadge');
         $sql->where('bp.id_product = ' . (int) $id_product);
         $sql->where('bl.id_lang = ' . (int) Context::getContext()->language->id);
         $sql->where('b.active = 1');
@@ -137,13 +120,11 @@ class Badge extends ObjectModel
     {
         $id_product = (int) $id_product;
 
-        // Remove existing assignments
-        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadges_product` WHERE `id_product` = ' . $id_product;
+        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadge_product` WHERE `id_product` = ' . $id_product;
         if (!Db::getInstance()->execute($sql)) {
             return false;
         }
 
-        // Insert new assignments
         if (!empty($badge_ids)) {
             $values = [];
             foreach ($badge_ids as $id_badge) {
@@ -154,7 +135,7 @@ class Badge extends ObjectModel
             }
 
             if (!empty($values)) {
-                $sql = 'INSERT INTO `' . _DB_PREFIX_ . 'productbadges_product` (`id_productbadge`, `id_product`) VALUES '
+                $sql = 'INSERT INTO `' . _DB_PREFIX_ . 'productbadge_product` (`id_productbadge`, `id_product`) VALUES '
                     . implode(',', $values);
 
                 return Db::getInstance()->execute($sql);
@@ -171,7 +152,7 @@ class Badge extends ObjectModel
      */
     public function getShops()
     {
-        $sql = 'SELECT `id_shop` FROM `' . _DB_PREFIX_ . 'productbadges_shop` WHERE `id_productbadge` = ' . (int) $this->id;
+        $sql = 'SELECT `id_shop` FROM `' . _DB_PREFIX_ . 'productbadge_shop` WHERE `id_productbadge` = ' . (int) $this->id;
 
         return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
     }
@@ -186,13 +167,11 @@ class Badge extends ObjectModel
     {
         $id = (int) $this->id;
 
-        // Remove existing
-        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadges_shop` WHERE `id_productbadge` = ' . $id;
+        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadge_shop` WHERE `id_productbadge` = ' . $id;
         if (!Db::getInstance()->execute($sql)) {
             return false;
         }
 
-        // Insert new
         if (!empty($shop_ids)) {
             $values = [];
             foreach ($shop_ids as $id_shop) {
@@ -203,7 +182,7 @@ class Badge extends ObjectModel
             }
 
             if (!empty($values)) {
-                $sql = 'INSERT INTO `' . _DB_PREFIX_ . 'productbadges_shop` (`id_productbadge`, `id_shop`) VALUES '
+                $sql = 'INSERT INTO `' . _DB_PREFIX_ . 'productbadge_shop` (`id_productbadge`, `id_shop`) VALUES '
                     . implode(',', $values);
 
                 return Db::getInstance()->execute($sql);
@@ -220,12 +199,10 @@ class Badge extends ObjectModel
      */
     public function delete()
     {
-        // Delete product associations
-        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadges_product` WHERE `id_productbadge` = ' . (int) $this->id;
+        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadge_product` WHERE `id_productbadge` = ' . (int) $this->id;
         Db::getInstance()->execute($sql);
 
-        // Delete shop associations
-        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadges_shop` WHERE `id_productbadge` = ' . (int) $this->id;
+        $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'productbadge_shop` WHERE `id_productbadge` = ' . (int) $this->id;
         Db::getInstance()->execute($sql);
 
         return parent::delete();

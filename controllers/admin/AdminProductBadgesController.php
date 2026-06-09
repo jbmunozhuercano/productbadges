@@ -19,7 +19,7 @@ class AdminProductBadgesController extends ModuleAdminController
     public function __construct()
     {
         $this->bootstrap = true;
-        $this->table = 'productbadges';
+        $this->table = 'productbadge';
         $this->className = 'Badge';
         $this->lang = true;
         $this->explicitSelect = true;
