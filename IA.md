@@ -19,11 +19,11 @@ Se creó `.opencode/opencode.json` con la configuración del proyecto.
 
 ## 3. Skills personalizadas
 
-Ninguna. No se usaron skills personalizadas en este proyecto.
+No se usaron skills personalizadas en este proyecto.
 
 ## 4. Slash commands personalizados
 
-Ninguno. No se crearon comandos personalizados.
+No se crearon comandos personalizados. Se utilizó el comando `semantic-commits` de OpenCode para generar mensajes de commit siguiendo la convención Conventional Commits (feat, fix, docs, refactor, etc.).
 
 ## 5. Sub-agentes invocados
 
