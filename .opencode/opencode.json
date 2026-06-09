@@ -1,0 +1,32 @@
+{
+  "$schema": "https://opencode.ai/schema.json",
+  "project": {
+    "name": "productbadges",
+    "description": "PrestaShop 1.7 module for managing visual badges on products"
+  },
+  "permissions": {
+    "bash": {
+      "allow": [
+        "git",
+        "ls",
+        "mkdir",
+        "cat",
+        "echo"
+      ],
+      "deny": []
+    },
+    "read": {
+      "allow": ["*"],
+      "deny": []
+    },
+    "write": {
+      "allow": ["*"],
+      "deny": []
+    }
+  },
+  "model": "opencode/mimo-v2.5-free",
+  "features": {
+    "autocomplete": true,
+    "syntaxHighlighting": true
+  }
+}
