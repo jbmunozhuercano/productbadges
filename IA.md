@@ -71,127 +71,127 @@ Se usó el tool `task` una vez para revisión completa del código (agente `gene
 
 - **Qué generó la IA (mal):** Creó tablas `ps_productbadges`, `ps_productbadges_lang`, `ps_productbadges_product`, `ps_productbadges_shop`
 - **Por qué estaba mal:** PrestaShop deriva nombres de columnas del nombre de la tabla. Con tabla plural `productbadges`, el ObjectModel genera JOINs usando `id_productbadges` en vez de `id_productbadge`, causando `Unknown column` en cada consulta
-- **Cómo lo corrigió la IA:** Renombré todas las tablas a singular (`productbadge`, `productbadge_lang`, `productbadge_product`, `productbadge_shop`). Actualicé `$definition['table']`, todas las queries raw en Badge.php, install.php y uninstall.php. Dropeé las tablas viejas y recreé las nuevas
+- **Cómo se corrigió:** Renombré todas las tablas a singular (`productbadge`, `productbadge_lang`, `productbadge_product`, `productbadge_shop`). Actualicé `$definition['table']`, todas las queries raw en Badge.php, install.php y uninstall.php. Dropeé las tablas viejas y recreé las nuevas
 
 ### Error 2: Alias de tabla de idioma incorrecto (`bl` en vez de `b`)
 
 - **Qué generó la IA (mal):** En `fields_list` del AdminController usó `filter_key => 'bl!text'`
 - **Por qué estaba mal:** PrestaShop AdminController aliasa la tabla `_lang` como `b`, no `bl`. Esto causaba `Unknown column 'bl.text' in field list` porque el SELECT generaba `bl.text` pero el JOIN usaba alias `b`
-- **Cómo lo corrigió la IA:** Cambié a `filter_key => 'b!text'`
+- **Cómo se corrigió:** Cambié a `filter_key => 'b!text'`
 
 ### Error 3: Falta `is_default` en array de idiomas para HelperForm
 
 - **Qué generó la IA (mal):** Pasó `$helper->languages = Language::getLanguages(true)` sin agregar `is_default`
 - **Por qué estaba mal:** HelperForm espera que cada idioma tenga un flag `is_default`. Sin él, el template compilado de Smarty lanza `Undefined index: is_default` en `form.tpl.php`
-- **Cómo lo corrigió la IA:** Agregué un loop que asigna `is_default = 1` al idioma por defecto y `0` al resto
+- **Cómo se corrigió:** Agregando un loop que asigna `is_default = 1` al idioma por defecto y `0` al resto
 
 ### Error 4: `Configuration::get()` retorna `'0'` (truthy) para valores deshabilitados
 
 - **Qué generó la IA (mal):** Usó `!Configuration::get($key)` para verificar si una config existía
 - **Por qué estaba mal:** Si el usuario deshabilita el módulo (`PRODUCTBADGES_ENABLED = 0`), `Configuration::get()` retorna `'0'` (string truthy), `!` lo evalúa como `false`, y el valor se sobreescribe de vuelta a `1` en cada reinstalación. El módulo nunca podía deshabilitarse
-- **Cómo lo corrigió la IA:** Cambié a `Configuration::get($key) === false`
+- **Cómo se corrigió:** Cambié a `Configuration::get($key) === false`
 
 ### Error 5: `$this->_errors` en vez de `$this->errors`
 
 - **Qué generó la IA (mal):** Usó `$this->_errors[]` (propiedad interna de Module)
 - **Por qué estaba mal:** El array interno `_errors` no se muestra al usuario. El array público `errors[]` es el que PrestaShop renderiza
-- **Cómo lo corrigió la IA:** Cambié a `$this->errors[]`
+- **Cómo se corrigió:** Cambié a `$this->errors[]`
 
 ### Error 6: `require_once` redundante de install.php
 
 - **Qué generó la IA (mal):** `productbadges.php` hacía `require_once 'sql/install.php'` al inicio del archivo
 - **Por qué estaba mal:** `executeSqlFile('install')` también hace `require_once` del mismo archivo. Incluso si el primer require se eliminaba, el archivo solo contiene una función que se llama en contexto de instalación
-- **Cómo lo corrigió la IA:** Eliminé el `require_once` redundante de la línea 14
+- **Cómo se corrigió:** Eliminé el `require_once` redundante de la línea 14
 
 ### Error 7: Métodos `renderColorPreview` y `renderTextColorPreview` idénticos
 
 - **Qué generó la IA (mal):** Creó dos métodos con exactamente el mismo código
 - **Por qué estaba mal:** Duplicación innecesaria de código. Si cambia la lógica de preview, hay que actualizar dos sitios
-- **Cómo lo corrigió la IA:**`renderTextColorPreview` ahora delega a `renderColorPreview`
+- **Cómo se corrigió:**`renderTextColorPreview` ahora delega a `renderColorPreview`
 
 ### Error 8: Variable `$name_fields` construida pero nunca usada
 
 - **Qué generó la IA (mal):** En `renderForm()`, construyó un array `$name_fields` con campos multilang que nunca se referenció
 - **Por qué estaba mal:** Código muerto que confunde al leer el código. Además usaba prefijo `name_` en vez del `text_` que realmente usa el form
-- **Cómo lo corrigió la IA:** Eliminé las 15 líneas de código muerto
+- **Cómo se corrigió:** Eliminé las 15 líneas de código muerto
 
 ### Error 9: `processStatus()` ignoraba el valor enviado
 
 - **Qué generó la IA (mal):** Capturaba `$active = Tools::getValue('active')` pero luego hacía `$badge->active = !$badge->active` (toggle ciego)
 - **Por qué estaba mal:** Si el UI envía un valor específico (ej: activar), el toggle hace lo contrario. El valor capturado se descartaba
-- **Cómo lo corrigió la IA:** Cambié a `$badge->active = $active`
+- **Cómo se corrigió:** Cambié a `$badge->active = $active`
 
 ### Error 10: `processBulk()` causaba doble procesamiento
 
 - **Qué generó la IA (mal):** Sobreescribió `processBulk()`, manejó la acción manualmente, y luego llamó `parent::processBulk()` que procesa la misma acción de nuevo
 - **Por qué estaba mal:** Podía intentar borrar los mismos badges dos veces
-- **Cómo lo corrigió la IA:** Eliminé el override completo. El parent maneja el bulk via la definición de `$this->bulk_actions`
+- **Cómo se corrigió:** Eliminé el override completo. El parent maneja el bulk via la definición de `$this->bulk_actions`
 
 ### Error 11: `conf=` vacío en la URL del currentIndex
 
 - **Qué generó la IA (mal):** `$helper->currentIndex = AdminController::$currentIndex . '&conf=' . Tools::getValue('conf')`
 - **Por qué estaba mal:** Cuando no hay parámetro `conf`, queda `&conf=` vacío en la URL
-- **Cómo lo corrigió la IA:** Verifico si `conf` existe antes de concatenar
+- **Cómo se corrigió:** Verifico si `conf` existe antes de concatenar
 
 ### Error 12: `isset($badge->active)` siempre es true
 
 - **Qué generó la IA (mal):** `'active' => isset($badge->active) ? $badge->active : 1`
 - **Por qué estaba mal:** `active` es una propiedad pública del ObjectModel, siempre está definida. Para badges nuevos vale `0`, no `1`. El ternario siempre toma la primera rama
-- **Cómo lo corrigió la IA:** Cambié a `$id > 0 ? $badge->active : 1`
+- **Cómo se corrigió:** Cambié a `$id > 0 ? $badge->active : 1`
 
 ### Error 13: Selector JS incorrecto `input[name="name"]`
 
 - **Qué generó la IA (mal):** `var text = $('input[name="name"]').val() || 'Preview'`
 - **Por qué estaba mal:** El campo de texto del badge se llama `text` (con modo lang, se envía como `text_1`, `text_2`). El selector `name="name"` nunca coincide, así que el preview siempre muestra "Preview"
-- **Cómo lo corrigió la IA:** Cambié a `input[name^="text_"]:first`
+- **Cómo se corrigió:** Cambié a `input[name^="text_"]:first`
 
 ### Error 14: Preview se añadía al padre incorrecto
 
 - **Qué generó la IA (mal):** `$container = $('.product-badges-panel').first()`
 - **Por qué estaba mal:** `.product-badges-panel` solo existe en la pestaña del producto (product_tab.tpl), no en la página de crear/editar badge del admin. El preview nunca se añadía donde se necesitaba
-- **Cómo lo corrigió la IA:** Cambié a `$container = $('.panel').first()`
+- **Cómo se corrigió:** Cambié a `$container = $('.panel').first()`
 
 ### Error 15: Funciones JS muertas `isValidHexColor()` y `toggleBadgeStatus()`
 
 - **Qué generó la IA (mal):** Definió dos funciones que nunca se invocaban
 - **Por qué estaba mal:** Código muerto que增加了维护ención innecesaria
-- **Cómo lo corrigió la IA:** Eliminé ambas funciones
+- **Cómo se corrigió:** Eliminé ambas funciones
 
 ### Error 16: Estilos CSS muertos en admin.css
 
 - **Qué generó la IA (mal):** Incluyó `.table-badge-color` (nunca usado) y estilos de frontend duplicados de front.css
 - **Por qué estaba mal:** El admin no renderiza el template frontend, esos estilos no hacían nada
-- **Cómo lo corrigió la IA:** Eliminé 41 líneas de estilos muertos. Agregué `#badge-preview` para el preview del form
+- **Cómo se corrigió:** Eliminé 41 líneas de estilos muertos. Agregando `#badge-preview` para el preview del form
 
 ### Error 17: Enlace directo a archivo PHP en product_tab.tpl
 
 - **Qué generó la IA (mal):** `<a href="{$module_path}controllers/admin/AdminProductBadgesController.php">`
 - **Por qué estaba mal:** Enlaza directamente al archivo PHP en vez de usar el sistema de routing de PrestaShop
-- **Cómo lo corrigió la IA:** Cambié a `$link->getAdminLink('AdminProductBadges')` y pasé `$link` al template via smarty assign
+- **Cómo se corrigió:** Cambié a `$link->getAdminLink('AdminProductBadges')` y pasé `$link` al template via smarty assign
 
 ### Error 18: Botón "Add new" duplicado
 
 - **Qué generó la IA (mal):** Tanto `renderList()` como `renderPageHeader()` configuraban el mismo botón
 - **Por qué estaba mal:** Duplicación innecesaria. `renderList()` ya configura `$this->toolbar_btn`
-- **Cómo lo corrigió la IA:** Eliminé `renderPageHeader()` completo
+- **Cómo se corrigió:** Eliminé `renderPageHeader()` completo
 
 ### Error 19: `PRODUCTBADGES_MAX_BADGES` sin validación de rango
 
 - **Qué generó la IA (mal):** El formulario dice "1-10" pero `saveConfiguration()` solo hacía `(int)` sin rango
 - **Por qué estaba mal:** Permitía valores negativos, 0 o mayores de 10
-- **Cómo lo corrigió la IA:** Agregué `max(1, min(10, $value))` en la validación
+- **Cómo se corrigió:** Agregando `max(1, min(10, $value))` en la validación
 
 ### Error 20: `product_badges` sin cast a array
 
 - **Qué generó la IA (mal):** `$assigned_badges = Tools::getValue('product_badges', [])`
 - **Por qué estaba mal:** Si el campo POST viene corrupto o como string, fallaba silenciosamente
-- **Cómo lo corrigió la IA:** Agregué `(array)` cast y `array_map('intval', ...)`
+- **Cómo se corrigió:** Agregando `(array)` cast y `array_map('intval', ...)`
 
 ### Error 21: Badge preview visible en la página de listado
 
 - **Qué generó la IA (mal):** `initBadgePreview()` y `initColorPickers()` se ejecutaban en todas las páginas del admin
 - **Por qué estaba mal:** El preview se añadía al listado de badges sin sentido
-- **Cómo lo corrigió la IA:** Agregué guards: `if ($('select[name="position"]').length === 0) return;` para preview y similar para color pickers
+- **Cómo se corrigió:** Agregando guards: `if ($('select[name="position"]').length === 0) return;` para preview y similar para color pickers
 
 ## 9. Partes que NO usé IA
 
