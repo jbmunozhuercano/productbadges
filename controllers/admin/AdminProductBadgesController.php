@@ -24,7 +24,6 @@ class AdminProductBadgesController extends ModuleAdminController
         $this->lang = true;
         $this->explicitSelect = true;
         $this->allow_export = true;
-        $this->shop_link_type = self::SHOP_LINK_TYPE_NONE;
 
         parent::__construct();
 
