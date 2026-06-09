@@ -51,7 +51,7 @@ class ProductBadges extends Module
         if (!$this->registerHook('displayProductPriceBlock')
             || !$this->registerHook('displayProductAdditionalInfo')
             || !$this->registerHook('displayBackOfficeHeader')
-            || !$this->registerHook('displayAdminProductsExtra')
+            || !$this->registerHook('displayAdminProductsOptionsStepTop')
             || !$this->registerHook('displayHeader')
             || !$this->registerHook('actionProductSave')) {
             return false;
@@ -345,12 +345,12 @@ class ProductBadges extends Module
     }
 
     /**
-     * Hook: Display on admin product page (extra tab)
+     * Hook: Display on admin product page (options step top)
      *
      * @param array $params Hook parameters
      * @return string
      */
-    public function hookDisplayAdminProductsExtra($params)
+    public function hookDisplayAdminProductsOptionsStepTop($params)
     {
         $id_product = (int) $params['id_product'];
 
