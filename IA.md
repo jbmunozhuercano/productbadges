@@ -15,7 +15,7 @@ Creado al final del proyecto. Contiene especificaciones técnicas completas: est
 
 ### settings.json u otra configuración equivalente
 
-Se creó `.opencode/opencode.json` con la configuración del proyecto.
+Se creó `.opencode/opencode.json` con la configuración del proyecto. OpenCode se usa de forma global, pero se añadió al proyecto para evaluación.
 
 ## 3. Skills personalizadas
 
