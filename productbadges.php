@@ -48,7 +48,7 @@ class ProductBadges extends Module
         }
 
         // Register hooks AFTER parent::install()
-        if (!$this->registerHook('displayProductListingImg')
+        if (!$this->registerHook('displayProductPriceBlock')
             || !$this->registerHook('displayProductAdditionalInfo')
             || !$this->registerHook('displayBackOfficeHeader')
             || !$this->registerHook('displayAdminProductsExtra')
@@ -304,7 +304,7 @@ class ProductBadges extends Module
      * @param array $params Hook parameters
      * @return string|null HTML output
      */
-    public function hookDisplayProductListingImg($params)
+    public function hookDisplayProductPriceBlock($params)
     {
         if (!Configuration::get('PRODUCTBADGES_ENABLED')
             || !Configuration::get('PRODUCTBADGES_SHOW_LISTINGS')) {
@@ -400,7 +400,7 @@ class ProductBadges extends Module
             return '';
         }
 
-        $this->smarty->assign([
+        $this->context->smarty->assign([
             'badges' => $badges,
             'module_path' => $this->_path,
         ]);
