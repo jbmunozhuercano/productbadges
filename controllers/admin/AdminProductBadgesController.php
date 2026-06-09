@@ -35,7 +35,7 @@ class AdminProductBadgesController extends ModuleAdminController
             ],
             'text' => [
                 'title' => $this->l('Badge Text'),
-                'filter_key' => 'bl!text',
+                'filter_key' => 'b!text',
             ],
             'color_bg' => [
                 'title' => $this->l('Background Color'),
