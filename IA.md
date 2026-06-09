@@ -31,9 +31,9 @@ Se usó el tool `task` una vez para revisión completa del código (agente `gene
 
 ## 6. MCPs (Model Context Protocol)
 
-| MCP     | Para qué lo usaste | ¿Qué te aportó?    |
-| ------- | ------------------ | ------------------ |
-| Ninguno | —                  | No se usaron MCPs. |
+| MCP     | Para qué lo usaste                                                         | ¿Qué te aportó?                                                                                                                       |
+| ------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Engram  | Compartir memoria entre sesiones de agentes y mantener contexto persistente | Memoria compartida entre sesiones para que los agentes mantengan el contexto del proyecto sin tener que re-leer todo el código cada vez |
 
 ## 7. Prompts importantes
 
