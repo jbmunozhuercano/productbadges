@@ -2,10 +2,10 @@
 
 ## 1. Herramientas utilizadas
 
-| Herramienta  | Versión / Modo   | Modo de uso         | Aprox. % del trabajo |
-| ------------ | ---------------- | ------------------- | -------------------- |
-| OpenCode CLI | mimo-v2.5-free   | Terminal en VS Code | 90%                  |
-| Ninguna      | —                | (yo mismo, sin IA)  | 10%                  |
+| Herramienta  | Versión / Modo | Modo de uso         | Aprox. % del trabajo |
+| ------------ | -------------- | ------------------- | -------------------- |
+| OpenCode | mimo-v2.5-free | Terminal en VS Code | 90%                  |
+| Ninguna      | —              | (yo mismo, sin IA)  | 10%                  |
 
 ## 2. Configuración del proyecto
 
@@ -31,22 +31,22 @@ Se usó el tool `task` una vez para revisión completa del código (agente `gene
 
 ## 6. MCPs (Model Context Protocol)
 
-| MCP     | Para qué lo usaste | ¿Qué te aportó? |
-| ------- | ------------------ | ---------------- |
+| MCP     | Para qué lo usaste | ¿Qué te aportó?    |
+| ------- | ------------------ | ------------------ |
 | Ninguno | —                  | No se usaron MCPs. |
 
 ## 7. Prompts importantes
 
 ### Prompt 1
 
-- **Herramienta:** OpenCode CLI
+- **Herramienta:** OpenCode
 - **Prompt:** "Implement the tasks in steps, after each step make a commit with the description of the task. Don't implement the next step until I say so."
 - **Qué generó (resumen):** Estructura del módulo con archivos base, SQL, ObjectModel, controller admin, templates y assets
 - **Qué hice con el output:** Acepté la estructura y la implementé paso a paso
 
 ### Prompt 2
 
-- **Herramienta:** OpenCode CLI
+- **Herramienta:** OpenCode
 - **Prompt:** "Plan your DB schema before touching code. You need at minimum: ps_productbadges, ps_productbadges_lang, ps_productbadges_product, ps_productbadges_shop"
 - **Qué generó (resumen):** Diseño de base de datos con 4 tablas
 - **Qué hice con el output:** Implementé el esquema en SQL y ObjectModel
@@ -54,14 +54,14 @@ Se usó el tool `task` una vez para revisión completa del código (agente `gene
 
 ### Prompt 3
 
-- **Herramienta:** OpenCode CLI
+- **Herramienta:** OpenCode
 - **Prompt:** "Hooks to register: displayProductListingImg, displayAdminProductsExtra, actionProductSave"
 - **Qué generó (resumen):** Registro de hooks en install()
 - **Qué hice con el output:** Descubrí que `displayProductListingImg` no existe en PS 1.7 (usé `displayProductPriceBlock`) y que `displayAdminProductsExtra` no renderiza en ciertas instalaciones 1.7.8.x (usé `displayAdminProductsOptionsStepTop`)
 
 ### Prompt 4
 
-- **Herramienta:** OpenCode CLI
+- **Herramienta:** OpenCode
 - **Prompt:** "Regenera el archivo IA.md añadiendo los fallos y cambios que se han realizado en este chat, intenta ser lo más sincera posible, no te inventes cosas. Usa el chat como referencia"
 - **Qué generó (resumen):** Este archivo IA.md reescrito con errores reales documentados
 
@@ -107,7 +107,7 @@ Se usó el tool `task` una vez para revisión completa del código (agente `gene
 
 - **Qué generó la IA (mal):** Creó dos métodos con exactamente el mismo código
 - **Por qué estaba mal:** Duplicación innecesaria de código. Si cambia la lógica de preview, hay que actualizar dos sitios
-- **Cómo lo corregí:`renderTextColorPreview` ahora delega a `renderColorPreview`
+- \*\*Cómo lo corregí:`renderTextColorPreview` ahora delega a `renderColorPreview`
 
 ### Error 8: Variable `$name_fields` construida pero nunca usada
 
@@ -220,7 +220,7 @@ Se usó el tool `task` una vez para revisión completa del código (agente `gene
 
 ### ¿Qué cambiarías de tu flujo con IA si lo repitieras?
 
-- Daría instrucciones más específicas sobre convenciones de PrestaShop antes de generar código (nombres singulares de tablas, alias `b` para _lang, hooks exactos para PS 1.7.8.x)
+- Daría instrucciones más específicas sobre convenciones de PrestaShop antes de generar código (nombres singulares de tablas, alias `b` para \_lang, hooks exactos para PS 1.7.8.x)
 - Haría que la IA verificara los nombres de hooks contra la documentación real antes de registrarlos
 - Pediría que la IA marque explícitamente el código que genera como "necesita verificación" en áreas donde PS tiene gotchas conocidos
 - Haría revisión de código por la IA después de CADA paso, no solo al final
