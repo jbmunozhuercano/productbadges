@@ -1,152 +1,193 @@
-# Product Badges Module for PrestaShop 1.7
+# Módulo Product Badges para PrestaShop 1.7
 
-A PrestaShop 1.7 module that allows you to manage and display visual badges on product images in your catalog.
+Módulo de PrestaShop 1.7 que permite gestionar y mostrar insignias visuales en las imágenes de productos del catálogo.
 
-## Features
+## Características
 
-- **Badge Management**: Create, edit, and delete badges from the back office
-- **Multilang Support**: Badge text can be translated to all active languages (minimum: ES and EN)
-- **Multistore Compatible**: Works correctly in multistore installations
-- **Product Assignment**: Assign multiple badges to products via the product edit page
-- **Frontend Display**: Badges appear on product images in:
-  - Category listings
-  - Product detail pages
-  - Search results (if theme supports it)
-- **Configurable Options**:
-  - Enable/disable module globally
-  - Show/hide badges on listings
-  - Show/hide badges on product pages
-  - Maximum badges per product (1-10)
+- **Gestión de insignias**: Crear, editar y eliminar insignias desde el back office
+- **Soporte multilang**: El texto de la insignia se puede traducir a todos los idiomas activos (mínimo: ES y EN)
+- **Compatible con multistore**: Funciona correctamente en instalaciones multitienda
+- **Asignación a productos**: Asignar múltiples insignias a productos desde la página de edición del producto
+- **Visualización en frontend**: Las insignias aparecen en las imágenes de productos en:
+  - Listados de categorías
+  - Páginas de detalle de producto
+  - Resultados de búsqueda (si el tema lo soporta)
+- **Opciones configurables**:
+  - Activar/desactivar el módulo globalmente
+  - Mostrar/ocultar insignias en listados
+  - Mostrar/ocultar insignias en páginas de producto
+  - Máximo de insignias por producto (1-10)
 
-## Installation
+## Instalación
 
-### Requirements
+### Requisitos
 
-- PrestaShop 1.7.8.x (tested on 1.7.8.11)
-- PHP 7.4 or 8.1
+- PrestaShop 1.7.8.x (probado en 1.7.8.11)
+- PHP 7.4 o 8.1
 - MySQL 5.6+
 
-### Steps
+### Pasos
 
-1. Download or clone this repository
-2. Copy the `modules/productbadges` folder to your PrestaShop `modules/` directory
-3. Log in to your PrestaShop back office
-4. Go to **Modules > Module Manager**
-5. Search for "Product Badges"
-6. Click **Install**
+1. Descargar o clonar este repositorio
+2. Copiar la carpeta `modules/productbadges` al directorio `modules/` de PrestaShop
+3. Iniciar sesión en el back office de PrestaShop
+4. Ir a **Módulos > Gestor de módulos**
+5. Buscar "Product Badges"
+6. Hacer clic en **Instalar**
 
-### Post-Installation
+### Post-instalación
 
-After installation, the module automatically:
-- Creates the required database tables
-- Adds an admin menu item under **Catalog > Product Badges**
-- Creates 4 default badges: NEW, SALE, EXCLUSIVE, LAST UNITS
-- Enables the module with default settings
+Después de la instalación, el módulo automáticamente:
+- Crea las tablas de base de datos necesarias
+- Añade un elemento de menú en **Catálogo > Product Badges**
+- Crea 4 insignias por defecto: NEW, SALE, EXCLUSIVE, LAST UNITS
+- Activa el módulo con la configuración predeterminada
 
-## Usage
+## Uso
 
-### Managing Badges
+### Gestión de insignias
 
-1. Go to **Catalog > Product Badges**
-2. Click **Add new badge** to create a badge
-3. Fill in the form:
-   - **Badge Text**: Enter text in each active language
-   - **Background Color**: Select a hex color
-   - **Text Color**: Select a hex color
-   - **Position**: Choose top-left or top-right
-   - **Active**: Enable/disable the badge
-   - **Shop Association**: Select which shops the badge is available in
-4. Click **Save**
+1. Ir a **Catálogo > Product Badges**
+2. Hacer clic en **Añadir nueva insignia** para crear una insignia
+3. Rellenar el formulario:
+   - **Texto de la insignia**: Introducir el texto en cada idioma activo
+   - **Color de fondo**: Seleccionar un color hexagonal
+   - **Color del texto**: Seleccionar un color hexagonal
+   - **Posición**: Elegir esquina superior izquierda o derecha
+   - **Activa**: Activar/desactivar la insignia
+   - **Asociación a tiendas**: Seleccionar en qué tiendas está disponible la insignia
+4. Hacer clic en **Guardar**
 
-### Assigning Badges to Products
+### Asignar insignias a productos
 
-1. Go to **Catalog > Products**
-2. Edit a product
-3. Scroll down to the **Product Badges** tab
-4. Check the badges you want to assign
-5. Click **Save**
+1. Ir a **Catálogo > Productos**
+2. Editar un producto
+3. Desplazarse hasta la pestaña **Product Badges**
+4. Marcar las insignias que se desean asignar
+5. Hacer clic en **Guardar**
 
-### Configuring the Module
+### Configurar el módulo
 
-1. Go to **Modules > Module Manager**
-2. Find "Product Badges"
-3. Click **Configure**
-4. Adjust settings:
-   - **Enable Module**: Turn badges on/off globally
-   - **Show on Listings**: Display badges on category/search pages
-   - **Show on Product Page**: Display badges on product detail pages
-   - **Max Badges per Product**: Set maximum badges displayed (1-10)
-5. Click **Save**
+1. Ir a **Módulos > Gestor de módulos**
+2. Buscar "Product Badges"
+3. Hacer clic en **Configurar**
+4. Ajustar la configuración:
+   - **Activar módulo**: Activar/desactivar insignias globalmente
+   - **Mostrar en listados**: Mostrar insignias en páginas de categoría/búsqueda
+   - **Mostrar en página de producto**: Mostrar insignias en páginas de detalle de producto
+   - **Máximo de insignias por producto**: Establecer el máximo de insignias mostradas (1-10)
+5. Hacer clic en **Guardar**
 
-## Technical Details
+## Detalles técnicos
 
-### Database Schema
+### Esquema de base de datos
 
-The module creates 4 tables:
+El módulo crea 4 tablas (nombres en singular, convención de PrestaShop):
 
-- `ps_productbadges`: Badge definitions (colors, position, active status)
-- `ps_productbadges_lang`: Multilang badge text
-- `ps_productbadges_product`: Many-to-many relationship between badges and products
-- `ps_productbadges_shop`: Multistore associations
+- `ps_productbadge`: Definición de insignias (colores, posición, estado activo)
+- `ps_productbadge_lang`: Texto multilang de la insignia (máx. 50 caracteres)
+- `ps_productbadge_product`: Relación muchos a muchos entre insignias y productos
+- `ps_productbadge_shop`: Asociaciones multitienda
 
-### Hooks Used
+### Hooks utilizados
 
-- `displayProductListingImg`: Display badges on product listings
-- `displayProductAdditionalInfo`: Display badges on product pages
-- `displayHeader`: Load frontend CSS
-- `displayBackOfficeHeader`: Load admin CSS/JS
-- `displayAdminProductsExtra`: Show badge assignment tab on product edit page
-- `actionProductSave`: Save badge assignments when product is saved
+| Hook | Propósito |
+|------|-----------|
+| `displayHeader` | Cargar CSS del frontend en páginas de catálogo y producto |
+| `displayProductAdditionalInfo` | Mostrar insignias en páginas de detalle de producto |
+| `displayProductPriceBlock` | Mostrar insignias en miniaturas de listados de catálogo |
+| `displayBackOfficeHeader` | Cargar CSS del admin |
+| `displayAdminProductsOptionsStepTop` | Interfaz de asignación de insignias en la página de edición de producto |
+| `actionProductSave` | Guardar asociaciones insignia-producto al guardar el producto |
 
-### Security
+### Seguridad
 
-- All user inputs are sanitized using `pSQL()` and `(int)` casts
-- Smarty templates use `|escape:'html':'UTF-8'` for output escaping
-- CSRF protection via PrestaShop's built-in token system
-- Color validation ensures only valid hex colors are accepted
+- Todas las entradas de usuario se sanitizan con `pSQL()` y casting `(int)`
+- Las plantillas Smarty usan `|escape:'html':'UTF-8'` para escape de salida
+- Protección CSRF mediante el sistema de tokens incorporado de PrestaShop
+- La validación de colores asegura que solo se acepten colores hexadecimales válidos
 
-### Performance
+### Rendimiento
 
-- CSS/JS loaded only where needed (lazy loading)
-- Efficient SQL queries with proper indexing
-- Badge data cached per request
+- CSS/JS se cargan solo donde se necesitan (carga lazy)
+- Consultas SQL eficientes con indexación adecuada
+- Los datos de insignias se cachean por petición
 
-## What's Included
+### Convenciones de código
 
-- Module main file (`productbadges.php`)
-- Badge ObjectModel class
-- Admin controller with HelperList and HelperForm
-- Frontend and backend templates
-- CSS/JS assets
-- SQL install/uninstall scripts
-- Configuration XML
+- `$this->l()` para todas las cadenas traducibles
+- `pSQL()`, `(int)`, `Tools::getValue()` para sanitización de entradas
+- `{$var|escape:'html':'UTF-8'}` en plantillas Smarty
+- El ObjectModel usa el campo `text` (no `name`) para coincidir con la columna `productbadge_lang.text`
+- El alias de la tabla `_lang` en AdminController es `b` (no `bl`)
+- `$helper->languages` debe incluir el flag `is_default` para cada idioma
 
-## What's Not Included (By Design)
+## Estructura de archivos
 
-- **Per-store badge differentiation**: Badges are the same across all stores (as per requirements)
-- **Unit tests**: Not required for this exercise
-- **Search/Home hooks**: Only included if theme supports it (conditional)
-- **Composer dependencies**: No external PHP dependencies
-- **External JS libraries**: Only uses jQuery (already in PrestaShop)
+```
+productbadges/
+├── productbadges.php              # Entrada del módulo: install, uninstall, hooks, config, render
+├── config.xml                     # Descriptor del módulo PS
+├── logo.png                       # Icono del módulo (PNG)
+├── classes/
+│   └── Badge.php                  # ObjectModel: CRUD, asociación de tiendas, consultas
+├── controllers/
+│   └── admin/
+│       └── AdminProductBadgesController.php  # CRUD admin de insignias (HelperList + HelperForm)
+├── sql/
+│   ├── install.php                # Esquema DB + datos por defecto
+│   └── uninstall.php              # DROP de tablas
+├── views/
+│   ├── templates/
+│   │   ├── admin/
+│   │   │   └── product_tab.tpl    # Asignación de insignias en página de edición de producto
+│   │   └── front/
+│   │       └── badges.tpl         # Renderizado de insignias en frontend
+│   ├── css/
+│   │   ├── admin.css              # Estilos del BO (pestaña de producto, preview de formulario)
+│   │   └── front.css              # Posicionamiento y estilos de insignias en FO
+│   └── js/
+│       └── admin.js               # Preview de insignias solo en página de formulario
+├── README.md                      # Este archivo
+├── IA.md                          # Documentación de uso de IA
+└── AGENTS.md                      # Especificaciones técnicas del proyecto
+```
 
-## Author
+## Lo que incluye
+
+- Archivo principal del módulo (`productbadges.php`)
+- Clase ObjectModel Badge
+- Controller admin con HelperList y HelperForm
+- Plantillas de frontend y backend
+- Assets CSS/JS
+- Scripts SQL de instalación/desinstalación
+- Archivo de configuración XML
+
+## Lo que NO incluye (por diseño)
+
+- **Diferenciación de insignias por tienda**: Las insignias son iguales en todas las tiendas (según requisitos)
+- **Tests unitarios**: No requeridos para este ejercicio
+- **Dependencias Composer**: Sin dependencias PHP externas
+- **Bibliotecas JS externas**: Solo usa jQuery (ya incluido en PrestaShop)
+
+## Autor
 
 **Jorge Muñoz Huércano**
 
-## License
+## Licencia
 
-MIT License
+Licencia MIT
 
-## Version
+## Versión
 
 1.0.0
 
-## Compatibility
+## Compatibilidad
 
-- PrestaShop: 1.7.8.x (tested on 1.7.8.11)
-- PHP: 7.4 or 8.1
+- PrestaShop: 1.7.0.0 - 1.7.99.99 (probado en 1.7.8.11)
+- PHP: 7.4 / 8.1
 - MySQL: 5.6+
 
-## Support
+## Soporte
 
-For issues or questions, please open an issue on the GitHub repository.
+Para problemas o preguntas, abrir un issue en el repositorio de GitHub.
