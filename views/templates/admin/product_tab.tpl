@@ -18,7 +18,7 @@
                             <input type="checkbox" 
                                    name="product_badges[]" 
                                    value="{$badge.id_productbadge|intval}"
-                                   {if in_array($badge.id_productbadge, $assigned_badges)}checked{/if} />
+                                   {if isset($assigned_badge_ids) && in_array($badge.id_productbadge, $assigned_badge_ids)}checked{/if} />
                             
                             <span class="product-badge-preview" 
                                   style="background-color: {$badge.color_bg|escape:'html':'UTF-8'}; 

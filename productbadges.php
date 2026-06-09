@@ -38,24 +38,27 @@ class ProductBadges extends Module
      */
     public function install()
     {
+        if (!parent::install()) {
+            return false;
+        }
+
         // Execute SQL install script
         if (!$this->executeSqlFile('install')) {
             return false;
         }
 
-        // Register hooks
+        // Register hooks AFTER parent::install()
         if (!$this->registerHook('displayProductListingImg')
             || !$this->registerHook('displayProductAdditionalInfo')
             || !$this->registerHook('displayBackOfficeHeader')
             || !$this->registerHook('displayAdminProductsExtra')
-            || !$this->registerHook('displayHeader')) {
+            || !$this->registerHook('displayHeader')
+            || !$this->registerHook('actionProductSave')) {
             return false;
         }
 
-        // Install module configuration
-        if (!parent::install()
-            || !$this->installTab()
-            || !$this->registerHook('actionProductSave')) {
+        // Install admin tab
+        if (!$this->installTab()) {
             return false;
         }
 
@@ -75,6 +78,12 @@ class ProductBadges extends Module
 
         // Uninstall tab
         $this->uninstallTab();
+
+        // Remove configuration
+        Configuration::deleteByName('PRODUCTBADGES_ENABLED');
+        Configuration::deleteByName('PRODUCTBADGES_SHOW_LISTINGS');
+        Configuration::deleteByName('PRODUCTBADGES_SHOW_PRODUCT_PAGE');
+        Configuration::deleteByName('PRODUCTBADGES_MAX_BADGES');
 
         return parent::uninstall();
     }
@@ -345,12 +354,13 @@ class ProductBadges extends Module
     {
         $id_product = (int) $params['id_product'];
 
-        $badges = Badge::getBadgesForProduct($id_product);
-        $all_badges = Badge::getAllBadges();
+        $all_badges = Badge::getAllBadges(true);
+        $assigned_badges = Badge::getBadgesForProduct($id_product);
+        $assigned_ids = array_column($assigned_badges, 'id_productbadge');
 
-        $this->smarty->assign([
+        $this->context->smarty->assign([
             'badges' => $all_badges,
-            'assigned_badges' => $badges,
+            'assigned_badge_ids' => $assigned_ids,
             'id_product' => $id_product,
             'module_path' => $this->_path,
         ]);
