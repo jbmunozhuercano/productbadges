@@ -311,6 +311,12 @@ class AdminProductBadgesController extends ModuleAdminController
         $languages = Language::getLanguages(true);
         $default_lang = (int) Configuration::get('PS_LANG_DEFAULT');
 
+        // Add is_default flag for HelperForm
+        foreach ($languages as &$lang) {
+            $lang['is_default'] = ($lang['id_lang'] == $default_lang) ? 1 : 0;
+        }
+        unset($lang);
+
         // Get shops
         $shops = Shop::getShops(true);
 
