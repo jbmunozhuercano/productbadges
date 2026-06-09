@@ -236,10 +236,10 @@ class AdminProductBadgesController extends ModuleAdminController
 
         // Get multilang text
         $languages = Language::getLanguages(true);
-        $badge->name = [];
+        $badge->text = [];
 
         foreach ($languages as $lang) {
-            $text = Tools::getValue('name_' . $lang['id_lang']);
+            $text = Tools::getValue('text_' . $lang['id_lang']);
             $text = trim($text);
 
             if (empty($text)) {
@@ -252,7 +252,7 @@ class AdminProductBadgesController extends ModuleAdminController
                 return false;
             }
 
-            $badge->name[$lang['id_lang']] = $text;
+            $badge->text[$lang['id_lang']] = $text;
         }
 
         // Save badge
@@ -357,7 +357,7 @@ class AdminProductBadgesController extends ModuleAdminController
                 'desc' => $this->l('Maximum 50 characters.'),
                 'size' => 30,
                 'maxlength' => 50,
-                'values' => $badge->name,
+                'values' => $badge->text,
             ];
         }
 
@@ -372,7 +372,7 @@ class AdminProductBadgesController extends ModuleAdminController
                     [
                         'type' => 'text',
                         'label' => $this->l('Badge Text'),
-                        'name' => 'name',
+                        'name' => 'text',
                         'lang' => true,
                         'required' => true,
                         'desc' => $this->l('Maximum 50 characters.'),
@@ -438,7 +438,7 @@ class AdminProductBadgesController extends ModuleAdminController
         $helper->default_form_language = $default_lang;
         $helper->allow_employee_form_lang = $default_lang;
         $helper->fields_value = [
-            'name' => $badge->name,
+            'text' => $badge->text,
             'color_bg' => $badge->color_bg ? $badge->color_bg : '#FF0000',
             'color_text' => $badge->color_text ? $badge->color_text : '#FFFFFF',
             'position' => $badge->position ? $badge->position : 'top-left',

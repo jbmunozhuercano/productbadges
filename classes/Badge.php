@@ -54,17 +54,12 @@ class Badge extends ObjectModel
             'date_add' => ['type' => self::TYPE_DATE, 'validate' => 'isDate'],
             'date_upd' => ['type' => self::TYPE_DATE, 'validate' => 'isDate'],
             // Multilang fields
-            'name' => [
+            'text' => [
                 'type' => self::TYPE_STRING,
                 'lang' => true,
                 'validate' => 'isGenericName',
                 'required' => true,
                 'size' => 50,
-            ],
-            // Shop fields
-            'shop' => [
-                'type' => self::TYPEShop,
-                'shop' => true,
             ],
         ],
     ];

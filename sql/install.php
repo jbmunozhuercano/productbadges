@@ -82,9 +82,9 @@ function execute_install_sql()
         foreach ($languages as $lang) {
             $code = $lang['iso_code'];
             if (isset($badge['text'][$code])) {
-                $badge_obj->name[$lang['id_lang']] = $badge['text'][$code];
+                $badge_obj->text[$lang['id_lang']] = $badge['text'][$code];
             } else {
-                $badge_obj->name[$lang['id_lang']] = $badge['text']['en'];
+                $badge_obj->text[$lang['id_lang']] = $badge['text']['en'];
             }
         }
 
