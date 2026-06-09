@@ -40,7 +40,7 @@
         {else}
             <p class="product-badges-empty">
                 {l s='No badges available. Create badges in the' mod='productbadges'} 
-                <a href="{$module_path}controllers/admin/AdminProductBadgesController.php">
+                <a href="{$link->getAdminLink('AdminProductBadges')|escape:'html':'UTF-8'}">
                     {l s='Product Badges module' mod='productbadges'}
                 </a>
             </p>

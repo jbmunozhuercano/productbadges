@@ -87,7 +87,7 @@ class AdminProductBadgesController extends ModuleAdminController
     public function renderColorPreview($color, $row)
     {
         $color = htmlspecialchars($color, ENT_QUOTES, 'UTF-8');
-        return '<span class="badge-color-preview" style="display:inline-block;width:20px;height:20px;background-color:' . $color . ';border:1px solid #ccc;border-radius:3px;" title="' . $color . '"></span>';
+        return '<span style="display:inline-block;width:20px;height:20px;background-color:' . $color . ';border:1px solid #ccc;border-radius:3px;" title="' . $color . '"></span>';
     }
 
     /**
@@ -99,8 +99,7 @@ class AdminProductBadgesController extends ModuleAdminController
      */
     public function renderTextColorPreview($color, $row)
     {
-        $color = htmlspecialchars($color, ENT_QUOTES, 'UTF-8');
-        return '<span class="badge-color-preview" style="display:inline-block;width:20px;height:20px;background-color:' . $color . ';border:1px solid #ccc;border-radius:3px;" title="' . $color . '"></span>';
+        return $this->renderColorPreview($color, $row);
     }
 
     /**
@@ -118,29 +117,6 @@ class AdminProductBadgesController extends ModuleAdminController
         ];
 
         return isset($positions[$position]) ? $positions[$position] : $position;
-    }
-
-    /**
-     * Process bulk actions
-     */
-    public function processBulk()
-    {
-        if (Tools::getValue('submitBulkdeleteproductbadge')) {
-            $selected_items = Tools::getValue('productbadgeBox', []);
-
-            if (!empty($selected_items)) {
-                foreach ($selected_items as $id) {
-                    $badge = new Badge((int) $id);
-                    if (Validate::isLoadedObject($badge)) {
-                        $badge->delete();
-                    }
-                }
-
-                $this->confirmations[] = $this->l('Selected badges deleted successfully.');
-            }
-        }
-
-        parent::processBulk();
     }
 
     /**
@@ -179,7 +155,7 @@ class AdminProductBadgesController extends ModuleAdminController
             $badge = new Badge($id);
 
             if (Validate::isLoadedObject($badge)) {
-                $badge->active = !$badge->active;
+                $badge->active = $active;
 
                 if ($badge->update()) {
                     $this->confirmations[] = $this->l('Badge status updated.');
@@ -346,22 +322,6 @@ class AdminProductBadgesController extends ModuleAdminController
             $assigned_shops = array_column($shops, 'id_shop');
         }
 
-        // Build multilang name fields
-        $name_fields = [];
-        foreach ($languages as $lang) {
-            $name_fields[] = [
-                'type' => 'text',
-                'label' => $this->l('Badge Text') . ' (' . $lang['name'] . ')',
-                'name' => 'name_' . $lang['id_lang'],
-                'lang' => true,
-                'required' => true,
-                'desc' => $this->l('Maximum 50 characters.'),
-                'size' => 30,
-                'maxlength' => 50,
-                'values' => $badge->text,
-            ];
-        }
-
         $fields_form = [
             'form' => [
                 'legend' => [
@@ -433,7 +393,11 @@ class AdminProductBadgesController extends ModuleAdminController
 
         $helper = new HelperForm();
         $helper->submit_action = 'submitAddproductbadge';
-        $helper->currentIndex = AdminController::$currentIndex . '&conf=' . Tools::getValue('conf');
+        $helper->currentIndex = AdminController::$currentIndex;
+        $conf = Tools::getValue('conf');
+        if ($conf) {
+            $helper->currentIndex .= '&conf=' . $conf;
+        }
         $helper->token = Tools::getAdminTokenLite('AdminProductBadges');
         $helper->languages = $languages;
         $helper->default_form_language = $default_lang;
@@ -443,26 +407,11 @@ class AdminProductBadgesController extends ModuleAdminController
             'color_bg' => $badge->color_bg ? $badge->color_bg : '#FF0000',
             'color_text' => $badge->color_text ? $badge->color_text : '#FFFFFF',
             'position' => $badge->position ? $badge->position : 'top-left',
-            'active' => isset($badge->active) ? $badge->active : 1,
+            'active' => $id > 0 ? $badge->active : 1,
             'shop' => $assigned_shops,
         ];
 
         return $helper->generateForm([$fields_form]);
     }
-
-    /**
-     * Render page header
-     *
-     * @return string HTML
-     */
-    public function renderPageHeader()
-    {
-        $this->page_header_toolbar_btn['new'] = [
-            'href' => self::$currentIndex . '&addproductbadge&token=' . Tools::getAdminTokenLite('AdminProductBadges'),
-            'desc' => $this->l('Add new badge'),
-            'icon' => 'process-icon-new',
-        ];
-
-        return parent::renderPageHeader();
-    }
+}
 }

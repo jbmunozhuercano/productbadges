@@ -11,7 +11,6 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-require_once dirname(__FILE__) . '/sql/install.php';
 require_once dirname(__FILE__) . '/classes/Badge.php';
 
 class ProductBadges extends Module
@@ -99,7 +98,7 @@ class ProductBadges extends Module
         $file = dirname(__FILE__) . '/sql/' . $type . '.php';
 
         if (!file_exists($file)) {
-            $this->_errors[] = $this->l('SQL file not found:') . ' ' . $type;
+            $this->errors[] = $this->l('SQL file not found:') . ' ' . $type;
             return false;
         }
 
@@ -161,7 +160,7 @@ class ProductBadges extends Module
         ];
 
         foreach ($defaults as $key => $value) {
-            if (!Configuration::get($key)) {
+            if (Configuration::get($key) === false) {
                 Configuration::updateValue($key, $value);
             }
         }
@@ -202,7 +201,11 @@ class ProductBadges extends Module
             if ($config['type'] === 'bool') {
                 Configuration::updateValue($key, (bool) $value);
             } elseif ($config['type'] === 'int') {
-                Configuration::updateValue($key, (int) $value);
+                $value = (int) $value;
+                if ($key === 'PRODUCTBADGES_MAX_BADGES') {
+                    $value = max(1, min(10, $value));
+                }
+                Configuration::updateValue($key, $value);
             }
         }
     }
@@ -362,6 +365,7 @@ class ProductBadges extends Module
             'assigned_badge_ids' => $assigned_ids,
             'id_product' => $id_product,
             'module_path' => $this->_path,
+            'link' => $this->context->link,
         ]);
 
         return $this->display(__FILE__, 'views/templates/admin/product_tab.tpl');
@@ -375,7 +379,8 @@ class ProductBadges extends Module
     public function hookActionProductSave($params)
     {
         $id_product = (int) $params['id_product'];
-        $assigned_badges = Tools::getValue('product_badges', []);
+        $assigned_badges = (array) Tools::getValue('product_badges', []);
+        $assigned_badges = array_map('intval', $assigned_badges);
 
         Badge::assignBadgesToProduct($id_product, $assigned_badges);
     }
