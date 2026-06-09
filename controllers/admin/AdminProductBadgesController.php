@@ -24,8 +24,10 @@ class AdminProductBadgesController extends ModuleAdminController
         $this->lang = true;
         $this->explicitSelect = true;
         $this->allow_export = true;
+        $this->shop_link_type = self::SHOP_LINK_TYPE_NONE;
 
-        // Define fields to display in the list
+        parent::__construct();
+
         $this->fields_list = [
             'id_productbadge' => [
                 'title' => $this->l('ID'),
@@ -65,13 +67,7 @@ class AdminProductBadgesController extends ModuleAdminController
             ],
         ];
 
-        // Define actions (edit, delete)
         $this->actions = ['edit', 'delete'];
-
-        // Shop context
-        $this->shop_link_type = self::SHOP_LINK_TYPE_NONE;
-
-        parent::__construct();
 
         $this->bulk_actions = [
             'delete' => [
