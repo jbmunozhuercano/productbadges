@@ -414,4 +414,3 @@ class AdminProductBadgesController extends ModuleAdminController
         return $helper->generateForm([$fields_form]);
     }
 }
-}
