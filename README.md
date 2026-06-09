@@ -23,7 +23,7 @@ Módulo de PrestaShop 1.7 que permite gestionar y mostrar insignias visuales en 
 ### Requisitos
 
 - PrestaShop 1.7.8.x (probado en 1.7.8.11)
-- PHP 7.4 o 8.1
+- PHP 7.4
 - MySQL 5.6+
 
 ### Pasos
@@ -38,6 +38,7 @@ Módulo de PrestaShop 1.7 que permite gestionar y mostrar insignias visuales en 
 ### Post-instalación
 
 Después de la instalación, el módulo automáticamente:
+
 - Crea las tablas de base de datos necesarias
 - Añade un elemento de menú en **Catálogo > Product Badges**
 - Crea 4 insignias por defecto: NEW, SALE, EXCLUSIVE, LAST UNITS
@@ -91,14 +92,14 @@ El módulo crea 4 tablas (nombres en singular, convención de PrestaShop):
 
 ### Hooks utilizados
 
-| Hook | Propósito |
-|------|-----------|
-| `displayHeader` | Cargar CSS del frontend en páginas de catálogo y producto |
-| `displayProductAdditionalInfo` | Mostrar insignias en páginas de detalle de producto |
-| `displayProductPriceBlock` | Mostrar insignias en miniaturas de listados de catálogo |
-| `displayBackOfficeHeader` | Cargar CSS del admin |
+| Hook                                 | Propósito                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------- |
+| `displayHeader`                      | Cargar CSS del frontend en páginas de catálogo y producto               |
+| `displayProductAdditionalInfo`       | Mostrar insignias en páginas de detalle de producto                     |
+| `displayProductPriceBlock`           | Mostrar insignias en miniaturas de listados de catálogo                 |
+| `displayBackOfficeHeader`            | Cargar CSS del admin                                                    |
 | `displayAdminProductsOptionsStepTop` | Interfaz de asignación de insignias en la página de edición de producto |
-| `actionProductSave` | Guardar asociaciones insignia-producto al guardar el producto |
+| `actionProductSave`                  | Guardar asociaciones insignia-producto al guardar el producto           |
 
 ### Seguridad
 
