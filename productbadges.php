@@ -47,7 +47,8 @@ class ProductBadges extends Module
         if (!$this->registerHook('displayProductListingImg')
             || !$this->registerHook('displayProductAdditionalInfo')
             || !$this->registerHook('displayBackOfficeHeader')
-            || !$this->registerHook('displayAdminProductsExtra')) {
+            || !$this->registerHook('displayAdminProductsExtra')
+            || !$this->registerHook('displayHeader')) {
             return false;
         }
 
@@ -270,6 +271,22 @@ class ProductBadges extends Module
         ];
 
         return $helper->generateForm([$fields_form]);
+    }
+
+    /**
+     * Hook: Load frontend CSS
+     *
+     * @return string HTML
+     */
+    public function hookDisplayHeader()
+    {
+        if (!Configuration::get('PRODUCTBADGES_ENABLED')) {
+            return '';
+        }
+
+        $this->context->controller->addCSS($this->_path . 'views/css/front.css');
+
+        return '';
     }
 
     /**
