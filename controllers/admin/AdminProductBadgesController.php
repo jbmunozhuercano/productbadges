@@ -285,6 +285,24 @@ class AdminProductBadgesController extends ModuleAdminController
     }
 
     /**
+     * Render list of badges
+     *
+     * @return string HTML
+     */
+    public function renderList()
+    {
+        $this->toolbar_btn = [
+            'new' => [
+                'href' => self::$currentIndex . '&addproductbadge&token=' . Tools::getAdminTokenLite('AdminProductBadges'),
+                'desc' => $this->l('Add new badge'),
+                'icon' => 'process-icon-new',
+            ],
+        ];
+
+        return parent::renderList();
+    }
+
+    /**
      * Render form for creating/editing badges
      *
      * @return string HTML
